@@ -55,6 +55,7 @@ jobs:
   # 2. PLAN STAGE
   # =========================
   plan:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_DEPLOY_ENABLED == 'true'
     name: Terraform Plan
     needs: scan
     runs-on: ubuntu-latest
@@ -101,6 +102,7 @@ jobs:
   # 3. APPLY STAGE
   # =========================
   apply:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_DEPLOY_ENABLED == 'true'
     name: Terraform Apply
     needs: plan
     runs-on: ubuntu-latest
