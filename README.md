@@ -70,3 +70,7 @@ This is a module-composition learning project. Validate each child module and th
 ## License
 
 See [LICENSE](LICENSE).
+
+## CI/CD deployment gate
+
+GitHub Actions runs Terraform format, initialization without a backend, validation and secret scanning on pushes and pull requests. Azure plan/apply jobs are intentionally disabled by default. To enable them, configure GitHub repository variable `AZURE_DEPLOY_ENABLED=true`, configure OIDC federation for the GitHub repository, add `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` as repository or environment secrets, and protect the `production` environment with required reviewers. The plan and apply jobs run only on pushes to `main`; pull requests never apply infrastructure.
